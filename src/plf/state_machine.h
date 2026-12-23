@@ -12,10 +12,6 @@
 #ifndef PLF_STATE_MACHINE_H
 #define PLF_STATE_MACHINE_H
 
-#ifdef __AVR__
-#include <StandardCplusplus.h> // std::string and std::map on AVR
-#endif
-#include <string>
 #include "cyclicfb.h"
 #include "microcontroller.h"
 
@@ -48,9 +44,9 @@ public:
 
     Mode(modeType type);
 
-    Mode(modeType type, std::string name);
+    Mode(modeType type, const char* name);
 
-    std::string name;
+    const char* name = nullptr;
 };
 
 /** @brief A state with an optional display name. */
@@ -62,9 +58,9 @@ public:
 
     State(stateType type);
 
-    State(stateType type, std::string name);
+    State(stateType type, const char* name);
 
-    std::string name;
+    const char* name = nullptr;
 };
 
 /**

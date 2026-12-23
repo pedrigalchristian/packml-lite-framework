@@ -57,6 +57,33 @@ void test_led_without_board_writes_nothing()
     TEST_PASS();
 }
 
+void test_named_colors()
+{
+    Rgb orange = toRgb(Color::Orange);
+    TEST_ASSERT_EQUAL(255, orange.Red);
+    TEST_ASSERT_EQUAL(165, orange.Green);
+    TEST_ASSERT_EQUAL(0, orange.Blue);
+
+    FakeBoard board;
+    Subsystem lights(board);
+    Led led(9, 10, 11, Color::Purple);   // a named color in the constructor
+    lights.registerComponent(led);
+    lights.Initialize();
+    lights.CyclicLogic();
+    TEST_ASSERT_EQUAL(128, board.duty[9]);
+    TEST_ASSERT_EQUAL(0, board.duty[10]);
+    TEST_ASSERT_EQUAL(128, board.duty[11]);
+}
+
+void test_component_name_is_optional()
+{
+    Counter unnamed;
+    Counter named;
+    named.name = "Status LED";
+    TEST_ASSERT_NULL(unnamed.name);
+    TEST_ASSERT_EQUAL_STRING("Status LED", named.name);
+}
+
 void test_subsystem_registered_top_down()
 {
     FakeBoard board;
@@ -202,6 +229,8 @@ int main()
 {
     UNITY_BEGIN();
     RUN_TEST(test_led_without_board_writes_nothing);
+    RUN_TEST(test_named_colors);
+    RUN_TEST(test_component_name_is_optional);
     RUN_TEST(test_subsystem_registered_top_down);
     RUN_TEST(test_subsystem_gets_board_after_registering);
     RUN_TEST(test_machine_registered_top_down);

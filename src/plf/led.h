@@ -8,15 +8,6 @@
 #ifndef PLF_LED_H
 #define PLF_LED_H
 #include <stdint.h>
-#ifdef __AVR__
-#include <StandardCplusplus.h> // std::string and std::map on AVR
-#endif
-#include <map>
-#ifdef __AVR__
-#include <utility.h>
-#else
-#include <utility>
-#endif
 #include "component.h"
 #include "microcontroller.h"
 
@@ -33,7 +24,7 @@ struct Rgb {
         : Red(red), Green(green), Blue(blue) {}
 } ;  
 
-/** @brief Named colors available in COLOR_MAP. */
+/** @brief Named colors. toRgb() gives the value of each. */
 enum class Color
 {
     Red,
@@ -45,6 +36,9 @@ enum class Color
     White,
     Off
 };
+
+/** @brief The RGB value of a named color. */
+Rgb toRgb(Color color);
 
 /**
  * @brief An RGB LED on three PWM pins.
@@ -85,8 +79,6 @@ class Led : public HardwareComponent
         uint8_t red;
         uint8_t green;
         uint8_t blue;  
-
-        static const std::map<Color, Rgb> ColorMap;
 };
 
 } // namespace plf

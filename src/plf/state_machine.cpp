@@ -8,11 +8,11 @@ namespace plf {
 
 State::State(stateType type) : type(type) {}
 
-State::State(stateType type, std::string name) : type(type), name(name) {};
+State::State(stateType type, const char* name) : type(type), name(name) {};
 
 Mode::Mode(modeType type) : type(type) {}
 
-Mode::Mode(modeType type, std::string name) : type(type), name(name) {};
+Mode::Mode(modeType type, const char* name) : type(type), name(name) {};
 
 void StateMachine::registerParent(StateMachine* stateMachine)
 {

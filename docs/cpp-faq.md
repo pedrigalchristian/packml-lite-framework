@@ -27,6 +27,10 @@ time-capsule project.
 
 ## 1. Headers, `.cpp` files and `static`
 
+Some examples in this section use the old `ColorMap`, which the library has since
+replaced with a `switch` (see *Why doesn't the library use `std::string` or `std::map`?*).
+The rules they show still apply.
+
 ### How is a class split between the `.h` and `.cpp` files?
 
 The header says what exists (**declaration**). The `.cpp` creates the things that
@@ -763,10 +767,34 @@ well for dimming LEDs.
 On an Uno or Nano, only pins 3, 5, 6, 9, 10 and 11 support it. An RGB LED uses three
 of them. This is why the interface function is called `writePwm`.
 
-### Why avoid `std::map` on this board?
+### Why doesn't the library use `std::string` or `std::map`?
 
-The ATmega328 has 2 KB of RAM, and a map allocates heap memory for every entry. A
-`switch` gives the same result without it, and has no initialization order problem.
+They were removed in version 0.1.0, for four reasons:
+
+1. **They tie the library to an old AVR add-on.** On AVR boards, they only exist through
+   the `StandardCplusplus` library, which is no longer maintained. Every project would
+   have to depend on it, and a compiler update could break it.
+2. **They cost RAM.** On a Nano, an empty `std::string` is 7 bytes. Every component and
+   state machine had an unused `std::string name`, which was 7 of the 10 bytes in each
+   `CyclicFB`. The color map stored each of its 8 entries as a separate heap block.
+3. **Heap memory is risky on 2 KB.** Strings and maps request memory while the program
+   runs. It can run out or fragment, which shows up as a crash or strange behavior
+   instead of an error. Fixed-size data appears in the build output's RAM total.
+4. **The color map could be read before it was filled,** when a global `Led` was created
+   with a `Color` (see *Why can globals in different `.cpp` files be a problem?*).
+
+| Before | Now | Why |
+|---|---|---|
+| `std::map<Color, Rgb> ColorMap` | `Rgb toRgb(Color)`, a `switch` | No heap, kept in flash, no ordering problem |
+| `std::string name` | `const char* name = nullptr` | 2 bytes instead of 7, and optional |
+| `std::string` in `State` and `Mode` | `const char*` | Same |
+
+A `const char*` points to text written in the code, such as `led.name = "Status LED";`,
+without copying it. To build text while the program runs, use a fixed-size `char` array.
+
+The trade-off is convenience: `std::string` can grow and be combined. Nothing in the
+framework needs that, and on an 8-bit board it isn't worth the cost. Boards with more
+memory, such as the ESP32, can still use them in project code.
 
 ### How does `stateName()` work, and what is `F()`?
 

@@ -1,28 +1,25 @@
 /**
  * @file led.cpp
- * @brief COLOR_MAP contents and Led implementation.
+ * @brief Named color values and the Led implementation.
  */
 #include "led.h"
 
 namespace plf {
 
-/** @brief Build the table behind COLOR_MAP. */
-std::map<Color, Rgb> createColorMap() {
-    std::map<Color, Rgb> colors;
-
-    colors.insert(std::make_pair(Color::Red,    Rgb(255, 0, 0)));
-    colors.insert(std::make_pair(Color::Blue,   Rgb(0, 0, 255)));
-    colors.insert(std::make_pair(Color::Orange, Rgb(255, 165, 0)));
-    colors.insert(std::make_pair(Color::Green,  Rgb(0, 128, 0)));
-    colors.insert(std::make_pair(Color::Yellow, Rgb(255, 255, 0)));
-    colors.insert(std::make_pair(Color::Purple, Rgb(128, 0, 128)));
-    colors.insert(std::make_pair(Color::White,  Rgb(255, 255, 255)));
-    colors.insert(std::make_pair(Color::Off,   Rgb(0, 0, 0)));
-
-    return colors;
+Rgb toRgb(Color color)
+{
+    switch (color) {
+        case Color::Red:    return Rgb(255, 0, 0);
+        case Color::Orange: return Rgb(255, 165, 0);
+        case Color::Yellow: return Rgb(255, 255, 0);
+        case Color::Green:  return Rgb(0, 128, 0);
+        case Color::Blue:   return Rgb(0, 0, 255);
+        case Color::Purple: return Rgb(128, 0, 128);
+        case Color::White:  return Rgb(255, 255, 255);
+        case Color::Off:    return Rgb(0, 0, 0);
+    }
+    return Rgb(0, 0, 0);
 }
-
-const std::map<Color, Rgb> Led::ColorMap = createColorMap();
 
 Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin)
     : Led(redPin, greenPin, bluePin, Rgb(0, 0, 0))
@@ -34,7 +31,7 @@ Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Rgb rgb)
 {}
 
 Led::Led(uint8_t redPin, uint8_t greenPin, uint8_t bluePin, Color color)
-    : Led(redPin, greenPin, bluePin, ColorMap.find(color)->second)
+    : Led(redPin, greenPin, bluePin, toRgb(color))
 {}
 
 void Led::setColor(Rgb rgb)
@@ -46,7 +43,7 @@ void Led::setColor(Rgb rgb)
 
 void Led::setColor(Color color)
 {
-    setColor(ColorMap.find(color)->second);
+    setColor(toRgb(color));
 }
 
 void Led::Initialize()

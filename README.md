@@ -36,3 +36,7 @@ See `examples/blink` for a complete sketch, and `docs/` for a C++ and design FAQ
 pio test -e native                                                  # run the tests
 pio ci examples/blink/blink.cpp --lib . --board nanoatmega328new    # build the example
 ```
+
+## License
+
+MIT. See `LICENSE`.
