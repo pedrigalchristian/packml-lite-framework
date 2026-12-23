@@ -28,7 +28,7 @@ plf::ArduinoNano nano;
 plf::Machine machine(nano);
 ```
 
-See `examples/blink` for a complete sketch, and `docs/` for a C++ and design FAQ.
+See `examples/blink` for a complete sketch.
 
 ## Develop
 

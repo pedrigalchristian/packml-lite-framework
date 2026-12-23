@@ -1,3 +1,7 @@
 .pio/
 .vscode/
 .DS_Store
+
+# Personal notes, kept locally
+docs/cpp-faq.md
+docs/cpp-variable-initialization.md
