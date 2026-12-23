@@ -1,0 +1,14 @@
+{
+  "name": "packml-lite-framework",
+  "version": "0.1.0",
+  "description": "A lightweight PackML-style framework of machines, subsystems and components, with a board abstraction layer.",
+  "keywords": ["packml", "state machine", "plc", "hardware abstraction"],
+  "authors": [{ "name": "Christian Pedrigal", "maintainer": true }],
+  "frameworks": "*",
+  "platforms": "*",
+  "headers": ["plf/machine.h", "plf/subsystem.h", "plf/led.h"],
+  "build": { "includeDir": "src", "srcDir": "src" },
+  "dependencies": [
+    { "owner": "maniacbug", "name": "StandardCplusplus", "version": "^1.0.0", "platforms": "atmelavr" }
+  ]
+}
