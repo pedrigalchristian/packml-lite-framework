@@ -1,8 +1,10 @@
 #pragma once
-#ifndef MICROCONTROLLER_H
-#define MICROCONTROLLER_H
+#ifndef PLF_MICROCONTROLLER_H
+#define PLF_MICROCONTROLLER_H
 
 #include <stdint.h>
+
+namespace plf {
 
 enum class PinDirection 
 {
@@ -37,6 +39,6 @@ public:
     void writePwm(uint8_t, uint8_t) override {}
 };
 
-
+} // namespace plf
 
 #endif

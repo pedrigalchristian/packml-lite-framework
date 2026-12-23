@@ -1,9 +1,13 @@
 #pragma once
-#ifndef ARDUINO_NANO_H
-#define ARDUINO_NANO_H
+#ifndef PLF_ARDUINO_NANO_H
+#define PLF_ARDUINO_NANO_H
+
+#ifdef ARDUINO
 
 #include <Arduino.h>
 #include "microcontroller.h"
+
+namespace plf {
 
 class ArduinoNano : public Microcontroller
 {
@@ -18,4 +22,8 @@ public:
     void writePwm(uint8_t pin, uint8_t duty) override;
 
 };
+
+} // namespace plf
+
+#endif // ARDUINO
 #endif

@@ -4,6 +4,8 @@
  */
 #include "component.h"
 
+namespace plf {
+
 void Component::registerParent(StateMachine* parent)
 {
 
@@ -20,3 +22,5 @@ void HardwareComponent::setMicrocontroller(Microcontroller& newBoard)
 {
     board = &newBoard;
 }
+
+} // namespace plf

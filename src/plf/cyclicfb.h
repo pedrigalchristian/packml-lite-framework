@@ -8,9 +8,14 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef CYCLICFB
-#define CYCLICFB
+#ifndef PLF_CYCLICFB_H
+#define PLF_CYCLICFB_H
+#ifdef __AVR__
+#include <StandardCplusplus.h> // std::string and std::map on AVR
+#endif
 #include <string>
+
+namespace plf {
 
 /** @brief Interface for blocks that are scanned every loop cycle. */
 class CyclicFB {
@@ -22,4 +27,7 @@ class CyclicFB {
         /** @brief One-time set-up before the first cycle. */
         virtual void Initialize() {}
 };
+
+} // namespace plf
+
 #endif

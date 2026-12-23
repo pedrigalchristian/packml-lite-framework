@@ -9,13 +9,17 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef STATE_MACHINE
-#define STATE_MACHINE
+#ifndef PLF_STATE_MACHINE_H
+#define PLF_STATE_MACHINE_H
 
-#include <StandardCplusplus.h>
+#ifdef __AVR__
+#include <StandardCplusplus.h> // std::string and std::map on AVR
+#endif
 #include <string>
 #include "cyclicfb.h"
 #include "microcontroller.h"
+
+namespace plf {
 
 /** @brief Operating modes (placeholders). */
 enum class modeType {
@@ -144,5 +148,7 @@ public:
     /** @brief Use this board from now on. Call before Initialize(). */
     virtual void setMicrocontroller(Microcontroller& board);
 };
+
+} // namespace plf
 
 #endif

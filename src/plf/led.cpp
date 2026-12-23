@@ -4,6 +4,8 @@
  */
 #include "led.h"
 
+namespace plf {
+
 /** @brief Build the table behind COLOR_MAP. */
 std::map<Color, Rgb> createColorMap() {
     std::map<Color, Rgb> colors;
@@ -60,3 +62,5 @@ void Led::CyclicLogic()
     board->writePwm(greenPin, green);
     board->writePwm(bluePin, blue);
 }
+
+} // namespace plf

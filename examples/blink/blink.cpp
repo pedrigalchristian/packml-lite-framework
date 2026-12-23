@@ -11,10 +11,10 @@
 #define GREEN_PIN A0
 #define BLUE_PIN A2
 
-ArduinoNano nano;
-Machine machine(nano);
-Subsystem lights;
-Led led(RED_PIN, GREEN_PIN, BLUE_PIN);
+plf::ArduinoNano nano;
+plf::Machine machine(nano);
+plf::Subsystem lights;
+plf::Led led(RED_PIN, GREEN_PIN, BLUE_PIN);
 
 void setup()
 {
@@ -25,11 +25,11 @@ void setup()
 
 void loop()
 {
-    led.setColor(Color::Red);
+    led.setColor(plf::Color::Red);
     machine.CyclicLogic();
     delay(1000);
 
-    led.setColor(Color::Off);
+    led.setColor(plf::Color::Off);
     machine.CyclicLogic();
     delay(1000);
 }

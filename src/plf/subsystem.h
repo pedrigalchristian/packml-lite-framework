@@ -5,11 +5,13 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef SUBSYSTEM
-#define SUBSYSTEM
+#ifndef PLF_SUBSYSTEM_H
+#define PLF_SUBSYSTEM_H
 
 #include "state_machine.h"
 #include "component.h"
+
+namespace plf {
 
 /// Fixed capacity of a Subsystem's component list.
 constexpr int MAX_NUMBER_OF_COMPONENTS = 10;
@@ -46,5 +48,7 @@ public:
     /** @brief Initialize each component, then this state machine. */
     void Initialize() override;
 };
+
+} // namespace plf
 
 #endif

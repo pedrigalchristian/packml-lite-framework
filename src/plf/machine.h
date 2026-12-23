@@ -5,11 +5,13 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef MACHINE
-#define MACHINE
+#ifndef PLF_MACHINE_H
+#define PLF_MACHINE_H
 
 #include "state_machine.h"
 #include "subsystem.h"
+
+namespace plf {
 
 /// Fixed capacity of a Machine's subsystem list.
 constexpr int MAX_NUMBER_OF_SUBSYSTEMS = 5;
@@ -48,5 +50,7 @@ public:
     /** @brief Initialize each subsystem, then this state machine. */
     void Initialize() override;
 };
+
+} // namespace plf
 
 #endif

@@ -5,12 +5,14 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef COMPONENT
-#define COMPONENT
+#ifndef PLF_COMPONENT_H
+#define PLF_COMPONENT_H
 
 #include "cyclicfb.h"
 #include "state_machine.h"
 #include "microcontroller.h"
+
+namespace plf {
 
 /**
  * @brief A cyclic block that reports to a parent state machine.
@@ -43,5 +45,7 @@ public:
     /** @brief Use this board from now on. Call before Initialize(). */
     void setMicrocontroller(Microcontroller& newBoard) override;
 };
+
+} // namespace plf
 
 #endif

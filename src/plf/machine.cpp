@@ -4,6 +4,8 @@
  */
 #include "machine.h"
 
+namespace plf {
+
 Machine::Machine(Microcontroller& board) : HardwareStateMachine(board) {}
 
 bool Machine::registerSubsystem(Subsystem& subsystem)
@@ -79,3 +81,5 @@ void Machine::Initialize()
 
     StateMachine::Initialize();
 }
+
+} // namespace plf

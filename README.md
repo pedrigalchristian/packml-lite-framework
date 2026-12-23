@@ -21,4 +21,18 @@ lib_deps =
 #include <plf/led.h>
 ```
 
-See `examples/blink` for a complete sketch.
+Everything is in the `plf` namespace:
+
+```cpp
+plf::ArduinoNano nano;
+plf::Machine machine(nano);
+```
+
+See `examples/blink` for a complete sketch, and `docs/` for a C++ and design FAQ.
+
+## Develop
+
+```sh
+pio test -e native                                                  # run the tests
+pio ci examples/blink/blink.cpp --lib . --board nanoatmega328new    # build the example
+```

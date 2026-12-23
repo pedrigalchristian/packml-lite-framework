@@ -4,6 +4,8 @@
  */
 #include "state_machine.h"
 
+namespace plf {
+
 State::State(stateType type) : type(type) {}
 
 State::State(stateType type, std::string name) : type(type), name(name) {};
@@ -124,3 +126,5 @@ void HardwareStateMachine::setMicrocontroller(Microcontroller& board)
 {
     this->board = &board;
 }
+
+} // namespace plf

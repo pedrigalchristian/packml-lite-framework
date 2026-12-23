@@ -5,14 +5,22 @@
  * @author Christian Pedrigal
  */
 #pragma once
-#ifndef LED
-#define LED
+#ifndef PLF_LED_H
+#define PLF_LED_H
 #include <stdint.h>
-#include <StandardCplusplus.h>
+#ifdef __AVR__
+#include <StandardCplusplus.h> // std::string and std::map on AVR
+#endif
 #include <map>
+#ifdef __AVR__
 #include <utility.h>
+#else
+#include <utility>
+#endif
 #include "component.h"
 #include "microcontroller.h"
+
+namespace plf {
 
 // LED Object
 /** @brief An 8-bit red, green, blue triple. */
@@ -80,5 +88,7 @@ class Led : public HardwareComponent
 
         static const std::map<Color, Rgb> ColorMap;
 };
+
+} // namespace plf
 
 #endif
