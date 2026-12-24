@@ -23,9 +23,19 @@ void StateMachine::updateState()
 {
 /*
 Algorithm: Based on the current state and the requested state
-1. If current state can progress to next state
-2. LATER: If any components are all good!
+1. A stop request wins over everything, so check it first
+2. If current state can progress to next state
+3. LATER: If any components are all good!
 */
+
+// Check for a stop before running a hook, so a hook such as Ready() can't
+// overwrite a stop request from outside with its own request.
+if (requestedState == stateType::STOP && currentState != stateType::STOP) {
+    _TaskComplete = false;
+    enterState(stateType::STOP);
+    return;
+}
+
 switch(StateMachine::currentState) {
 
     case stateType::STOP:
@@ -36,17 +46,17 @@ switch(StateMachine::currentState) {
         // LATER: Add check if no components are failed
         if (requestedState == stateType::RESETTING) {
             _TaskComplete = false;
-            currentState = stateType::RESETTING;
+            enterState(stateType::RESETTING);
         }
         break;
 
     case stateType::RESETTING:
 
         // Run Resetting Implementation
-        Resetting(); 
+        Resetting();
 
         if (_TaskComplete){
-            currentState = stateType::READY;
+            enterState(stateType::READY);
         }
         break;
 
@@ -58,32 +68,36 @@ switch(StateMachine::currentState) {
         // TODO: Add check if no components are failed
         if (requestedState == stateType::STARTING) {
             _TaskComplete = false;
-            currentState = stateType::STARTING;
+            enterState(stateType::STARTING);
         }
         break;
 
     case stateType::STARTING:
 
         // Run Starting Implementation
-        Starting(); 
+        Starting();
 
         if (_TaskComplete){
-            currentState = stateType::EXECUTE;
+            enterState(stateType::EXECUTE);
         }
         break;
 
     case stateType::EXECUTE:
 
         // Run Execute Implementation
-        Execute(); 
+        Execute();
         break;
 }
 
-if (requestedState == stateType::STOP) {
-    _TaskComplete = false;
-    currentState = stateType::STOP;
 }
 
+void StateMachine::enterState(stateType state)
+{
+    if (state == currentState)
+        return;
+
+    currentState = state;
+    stateEntered();
 }
 
 void StateMachine::changeState(stateType state){
@@ -122,9 +136,36 @@ HardwareStateMachine::HardwareStateMachine() : board(&nullBoard) {}
 
 HardwareStateMachine::HardwareStateMachine(Microcontroller& board) : board(&board) {}
 
-void HardwareStateMachine::setMicrocontroller(Microcontroller& board) 
+void HardwareStateMachine::setMicrocontroller(Microcontroller& board)
 {
     this->board = &board;
+}
+
+void HardwareStateMachine::beginScan()
+{
+    // Only the top of the tree reads the clock, so the whole tree shares one time
+    if (!hasParent())
+        board->latchTime();
+
+    // The first state is never "entered", so start its timer on the first scan
+    if (!stateTimer.isRunning())
+        stateTimer.start(board->now());
+}
+
+uint32_t HardwareStateMachine::timeInState() const
+{
+    return stateTimer.elapsed(board->now());
+}
+
+void HardwareStateMachine::CyclicLogic()
+{
+    beginScan();
+    StateMachine::CyclicLogic();
+}
+
+void HardwareStateMachine::stateEntered()
+{
+    stateTimer.start(board->now());
 }
 
 } // namespace plf

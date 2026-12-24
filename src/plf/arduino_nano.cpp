@@ -38,6 +38,11 @@ void ArduinoNano::writePwm(uint8_t pin, uint8_t duty)
     ::analogWrite(pin, duty);
 }
 
+uint32_t ArduinoNano::readMillis()
+{
+    return ::millis();
+}
+
 } // namespace plf
 
 #endif // ARDUINO

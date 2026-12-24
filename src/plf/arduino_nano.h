@@ -20,6 +20,7 @@ public:
     void writeDigital(uint8_t pin, bool high) override;
     uint16_t readAnalog(uint8_t pin) override;
     void writePwm(uint8_t pin, uint8_t duty) override;
+    uint32_t readMillis() override;
 
 };
 

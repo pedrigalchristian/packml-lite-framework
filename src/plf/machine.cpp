@@ -54,6 +54,9 @@ void Machine::setMicrocontroller(Microcontroller& newBoard)
 
 void Machine::CyclicLogic()
 {
+    // Latch the clock before anything reads it
+    beginScan();
+
     for (int i = 0; i < numberOfSubsystems; i++)
     {
         subsystems[i]->CyclicLogic();

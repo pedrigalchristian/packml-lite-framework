@@ -37,6 +37,9 @@ void Subsystem::setMicrocontroller(Microcontroller& newBoard)
 
 void Subsystem::CyclicLogic(){
 
+    // Latch the clock (if this is the top) before anything reads it
+    beginScan();
+
     // Call components' CyclicLogic()
     for (int i = 0; i < numberOfComponents; i++)
     {
