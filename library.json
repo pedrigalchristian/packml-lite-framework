@@ -1,6 +1,6 @@
 {
   "name": "packml-lite-framework",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A lightweight PackML-style framework of machines, subsystems and components, with a board abstraction layer.",
   "keywords": [
     "packml",

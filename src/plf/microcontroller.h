@@ -9,7 +9,8 @@ namespace plf {
 enum class PinDirection 
 {
     Input,
-    Output
+    Output,
+    InputPullup
 };
 
 class Microcontroller 

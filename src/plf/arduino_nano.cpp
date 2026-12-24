@@ -13,6 +13,8 @@ void ArduinoNano::configurePin(uint8_t pin, PinDirection direction)
         case PinDirection::Output:
             ::pinMode(pin, OUTPUT);
             break;
+        case PinDirection::InputPullup:
+            ::pinMode(pin, INPUT_PULLUP);
     }
 }
 
